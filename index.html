@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do application</title>
+    <style>
+        h1{
+           text-align: center;
+           color:burlywood ;
+        }
+        body{
+            margin: 0px;
+            padding: 0px;
+            background-color:#FAF9EE ;
+        }
+        .container{
+            background-color:#A2AF9B ;
+            padding: 20px;
+            position: fixed;
+            bottom: 0px;
+            left: 0px;
+            right: 0px;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+        .task-input{
+            font-size: 20px;
+            margin-bottom: 10px;
+            width: 300px;
+        }
+        .btn{
+            font-size: 20px;
+            background-color:#DCCFC0 ;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            width: 300px;
+            border-radius: 5px;
+        }
+        .priority-select{
+            font-size: 20px;
+           margin-bottom: 10px;
+           width: 300px;
+        }
+        @media (max-width: 768px){
+          .container{
+             padding: 10px;
+             flex-direction: column;
+             align-items: center;
+             justify-content: center;
+          }
+         .btn{
+             font-size: 16px;
+             padding: 5px 10px;
+
+            }
+         .task-input{
+             font-size: 16px;
+            }
+          .priority-select{
+            font-size: 16px;
+             padding: 2px 4px;
+             padding: 10px;
+
+          }
+
+        }
+        .task-card{
+            border: 1px solid black;
+            margin: 10px;
+            padding: 10px;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,1);
+        }
+        .task-card-title{
+            font-size: 20px;
+            margin: 0;
+        }
+        .task-card-priorty{
+            position: absolute;
+            right: 40px;
+            top: 10px;
+            background-color: #DCCFC0;
+            width: 80px;
+            text-align: center;
+            border-radius: 20px;
+           
+
+        }
+        .bin-icon{
+            height: 20px;
+            position: absolute;
+            right: 10px;
+             top: 10px;
+
+        }
+    </style>
+</head>
+<body>
+    <h1>ToDo App</h1>
+     <div class="todo-list" id="todo-list">
+
+     </div>
+
+
+    <div class="container">
+    <input type="text" id="task" class="task-input" placeholder="Enter the task">
+
+    <select id="priority" class="priority-select">
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+    </select>
+    <button onclick="addTask()" class="btn">Add Task </button>
+    </div>
+        <script>
+            let tasks =[];
+
+           function addTask(){
+            const inputTaskElement =document.getElementById("task");
+            const inputPriorityElement = document.getElementById("priority");
+             
+            const newTask ={
+                task: inputTaskElement.value,
+                priority: inputPriorityElement.value || "medium"
+            };
+
+              tasks.unshift(newTask);
+
+              
+
+             localStorage.setItem("tasks",JSON.stringify(tasks));
+             renderTodoList(tasks);
+           }
+
+           const savedTasks =  localStorage.getItem("tasks");
+            if(savedTasks){
+                tasks = JSON.parse(savedTasks);
+
+            }
+
+            function renderTodoList(taskList){
+                const todoListElement = document.getElementById("todo-list")
+
+                  todoListElement.innerHTML="";
+                for(let i=0; i < taskList.length;i++ ){
+                    const taskObj = taskList[i];
+
+                    todoListElement.innerHTML += `
+                     <div class="task-card">
+                        <h3 class="task-card-title">${taskObj.task}</h3>
+                        <span class="task-card-priorty">${taskObj.priority}</span>
+                        <img src="bin.png" onclick="removeTask(${i})" class="bin-icon">
+                    </div>
+                    `;
+                   
+
+                }
+            }
+          function removeTask(taskIndex){
+             tasks.splice(taskIndex,1);
+             localStorage.setItem("tasks",JSON.stringify(tasks));
+                renderTodoList(tasks);
+          }
+
+
+             renderTodoList(tasks);   
+        </script>
+    </select>
+</body>
+</html>
